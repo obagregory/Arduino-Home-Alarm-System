@@ -1,10 +1,11 @@
+
 # Arduino Home Alarm System
 
 ## Project Overview
 
 A collaborative university engineering project focused on designing, simulating and implementing an Arduino-based home security alarm system.
 
-The system uses a passive infrared (PIR) sensor to detect motion and provides real-time visual and audible alerts through an LCD display, LED and piezo buzzer.
+The system uses a passive infrared (PIR) sensor to detect motion and provides visual and audible alerts through an LCD display, LED and piezo buzzer.
 
 ## Project Objectives
 
@@ -21,7 +22,7 @@ The system uses a passive infrared (PIR) sensor to detect motion and provides re
 - Arduino IDE
 - Autodesk Tinkercad
 - LiquidCrystal library
-- Digital input/output
+- Digital input/output (GPIO)
 - Electronic circuit design
 - Hardware prototyping and debugging
 
@@ -31,7 +32,7 @@ The system uses a passive infrared (PIR) sensor to detect motion and provides re
 |---|---|
 | Arduino Uno R3 | Microcontroller |
 | PIR motion sensor | Motion detection |
-| 16×2 LCD | System status display |
+| 16x2 LCD | System status display |
 | Piezo buzzer | Audible warning |
 | Red LED | Visual warning |
 | Potentiometer | LCD contrast adjustment |
@@ -39,28 +40,48 @@ The system uses a passive infrared (PIR) sensor to detect motion and provides re
 | Breadboard | Circuit prototyping |
 | Jumper wires | Electrical connections |
 
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[PIR Motion Sensor] --> B[Arduino Uno]
+    B --> C{Motion Detected?}
+    C -->|Yes| D[LCD: ALERT]
+    C -->|Yes| E[Red LED ON]
+    C -->|Yes| F[Buzzer Activated]
+    C -->|No| G[LCD: SAFE]
+    C -->|No| H[Red LED OFF]
+    C -->|No| I[Buzzer OFF]
+```
+
 ## System Operation
 
-The firmware continuously monitors the PIR sensor and operates in two conditions:
+The Arduino firmware repeatedly monitors the PIR sensor and operates in two conditions.
 
-| Function | Safe condition | Alert condition |
+| Function | Safe Condition | Alert Condition |
 |---|---|---|
 | Motion detection | No motion | Motion detected |
 | LCD display | SAFE | ALERT |
 | Red LED | OFF | ON |
 | Buzzer | OFF | 500 Hz audible alert |
 
+When motion is detected, the Arduino activates the red LED, displays ALERT on the LCD and generates a 500 Hz audible warning for one second.
+
+When no motion is detected, the LCD displays SAFE, the LED switches off and the buzzer is deactivated.
+
 ## Circuit Simulation
 
-The circuit was designed and simulated using Autodesk Tinkercad.
+The circuit was designed and simulated using Autodesk Tinkercad to evaluate sensor interfacing, circuit connections and alarm functionality before physical implementation.
 
 ![Circuit Simulation](images/circuit_simulation.png)
 
 ## Physical Hardware Implementation
 
-The project progressed from circuit simulation to physical hardware assembly and testing.
+Following the simulation stage, the circuit was assembled using an Arduino Uno, breadboard, electronic components and jumper wires.
 
-![Hardware Prototype](images/hardware_prototype.png)
+The physical prototype was used to demonstrate motion detection, LCD communication and alarm functionality.
+
+![Hardware Prototype](images/hardware-prototype.webp)
 
 ## Pin Configuration
 
@@ -91,34 +112,77 @@ My individual contributions included:
 - Developing buzzer and alarm control logic.
 - Conducting hardware testing and debugging.
 - Preparing technical project documentation.
+- Collaborating with team members during system development and integration.
 
 ## Repository Structure
 
-- `firmware/Home_Alarm_System.ino` — Arduino firmware.
-- `images/circuit_simulation.png` — Tinkercad circuit design.
-- `images/hardware-prototype.png` — Physical hardware implementation.
-- `README.md` — Project documentation.
+```text
+Arduino-Home-Alarm-System/
+|
+|-- firmware/
+|   |-- Home_Alarm_System.ino
+|
+|-- images/
+|   |-- circuit_simulation.png
+|   |-- hardware-prototype.webp
+|
+|-- README.md
+```
 
 ## Running the Project
 
-1. Open the Arduino firmware in Arduino IDE.
-2. Ensure the LiquidCrystal library is available.
-3. Assemble the circuit according to the pin configuration.
-4. Select Arduino Uno as the target board.
-5. Compile and upload the firmware.
-6. Trigger the PIR sensor and observe the system response.
-
-## Limitations and Future Improvements
-
-- Replace blocking delays with non-blocking timing using millis().
-- Implement configurable alarm sensitivity.
-- Introduce alarm arming and disarming functionality.
-- Add wireless notifications and remote monitoring.
-- Expand sensor integration.
+1. Download the Arduino firmware from the firmware folder.
+2. Open Home_Alarm_System.ino in Arduino IDE.
+3. Ensure the LiquidCrystal library is available.
+4. Assemble the circuit according to the circuit diagram and pin configuration.
+5. Connect the Arduino Uno to your computer.
+6. Select Arduino Uno as the target board.
+7. Select the appropriate serial port.
+8. Compile and upload the firmware.
+9. Allow the PIR sensor to stabilise.
+10. Trigger the PIR sensor and observe the system response.
 
 ## Engineering Skills Demonstrated
 
-Embedded programming, microcontroller interfacing, electronic circuit design, sensor integration, hardware debugging, system prototyping, technical documentation and engineering teamwork.
+- Embedded C/C++ programming
+- Microcontroller programming
+- GPIO configuration
+- Sensor integration
+- LCD interfacing
+- Electronic circuit design
+- Hardware assembly
+- Hardware testing and troubleshooting
+- System integration
+- Technical documentation
+- Engineering teamwork
+
+## Limitations
+
+- The current firmware uses blocking delays.
+- Motion detection depends on the PIR sensor's operating characteristics.
+- The system does not include remote monitoring.
+- The documented firmware represents the PIR-based implementation of the group project.
+- Quantitative detection accuracy and response-time measurements are not available.
+
+## Future Improvements
+
+- Replace blocking delays with non-blocking timing using millis().
+- Introduce configurable alarm sensitivity.
+- Implement alarm arming and disarming functionality.
+- Integrate additional sensors for improved detection.
+- Introduce wireless notifications and remote monitoring.
+- Develop a dedicated PCB for a more compact implementation.
+- Conduct quantitative performance and reliability testing.
+
+## Project Outcome
+
+The project demonstrated the integration of embedded software, electronic circuit design and physical hardware prototyping to develop a functional motion-based alarm system.
+
+It provided practical experience in translating a system requirement into an embedded engineering solution through simulation, implementation, testing and collaborative development.
+
+## Project Type
+
+University Group Engineering Project
 
 ## Disclaimer
 
