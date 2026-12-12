@@ -96,7 +96,7 @@ My individual contributions included:
 
 - `firmware/Home_Alarm_System.ino` — Arduino firmware.
 - `images/circuit_simulation.png` — Tinkercad circuit design.
-- `images/hardware_prototype.png` — Physical hardware implementation.
+- `images/hardware-prototype.png` — Physical hardware implementation.
 - `README.md` — Project documentation.
 
 ## Running the Project
