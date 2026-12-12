@@ -81,7 +81,7 @@ Following the simulation stage, the circuit was assembled using an Arduino Uno, 
 
 The physical prototype was used to demonstrate motion detection, LCD communication and alarm functionality.
 
-![Hardware Prototype](images/hardware-prototype.webp)
+![Hardware Prototype](images/hardware-prototype.png)
 
 ## Pin Configuration
 
@@ -124,7 +124,7 @@ Arduino-Home-Alarm-System/
 |
 |-- images/
 |   |-- circuit_simulation.png
-|   |-- hardware-prototype.webp
+|   |-- hardware-prototype.png
 |
 |-- README.md
 ```
